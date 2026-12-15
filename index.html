@@ -120,7 +120,7 @@
         </p>
         <div class="stat-row" aria-label="Project at a glance">
           <div class="stat"><strong>2</strong><span>open base model sizes</span></div>
-          <div class="stat"><strong>6</strong><span>perception tasks</span></div>
+          <div class="stat"><strong>6</strong><span>primary perception tasks</span></div>
           <div class="stat"><strong>163</strong><span>released checkpoints</span></div>
         </div>
       </div>
@@ -192,7 +192,7 @@
       <div class="container">
         <div class="section-heading">
           <p class="section-kicker">Measured performance</p>
-          <h2>A shared model for six perception tasks.</h2>
+          <h2>A shared model for six primary perception tasks.</h2>
           <p>OVB takes on segmentation, relative depth, and surface normals with a shared model.</p>
         </div>
 
@@ -203,10 +203,10 @@
           </div>
           <div class="result-table-wrap" role="region" aria-label="Segmentation, depth, and surface-normal benchmark comparisons" tabindex="0">
             <table class="result-table comparison-table">
-              <caption>Selected comparisons across six perception tasks from the main paper; OVB results are non-zero-shot and comparison setups differ</caption>
+              <caption>Selected comparisons across six primary perception tasks from the main paper; OVB results are non-zero-shot and comparison setups differ</caption>
               <thead><tr><th scope="col">Task &amp; benchmark</th><th scope="col" class="ovb-column">Open Vision Banana</th><th scope="col">Vision Banana</th><th scope="col">Selected specialists</th></tr></thead>
               <tbody>
-                <tr data-task-color="semantic"><th scope="row">Semantic segmentation <small>Cityscapes val · mIoU ↑</small></th><td class="ovb-column"><strong><u>75.7</u></strong><small>9B · non-zero-shot · 20-pass vote<br>69.7 mean single pass</small></td><td><strong>69.9</strong></td><td><span>SAM 3 <b>65.2</b></span></td></tr>
+                <tr data-task-color="semantic"><th scope="row">Semantic segmentation <small>Cityscapes val · mIoU ↑</small></th><td class="ovb-column"><strong><u>76.4</u></strong><small>4B · non-zero-shot · 20-pass vote<br>69.2 mean single pass</small></td><td><strong>69.9</strong></td><td><span>SAM 3 <b>65.2</b></span></td></tr>
                 <tr data-task-color="referring"><th scope="row">Referring segmentation <small>RefCOCOg val (UMD) · cIoU ↑</small></th><td class="ovb-column"><strong>69.2</strong><small>9B · non-zero-shot<br>Original expressions</small></td><td><strong><u>73.8</u></strong></td><td><span>SAM 3 + Gemini 2.5 Pro <b>73.4</b></span><span>HybridGL <b>51.3</b></span></td></tr>
                 <tr data-task-color="reasoning"><th scope="row">Reasoning segmentation <small>ReasonSeg val · gIoU ↑</small></th><td class="ovb-column"><strong>74.6</strong><small>4B · non-zero-shot<br>+ Gemma4 31B</small></td><td><strong><u>79.3</u></strong><small>+ Gemini 2.5 Pro</small></td><td><span>SAM 3 + Gemini 2.5 Pro <b>77.0</b></span><span>SegZero-Qwen2.5-VL-7B <b>62.6</b></span></td></tr>
                 <tr data-task-color="instance"><th scope="row">Instance segmentation <small>SA-Co/Gold · cgF1 ↑</small></th><td class="ovb-column"><strong>40.1</strong><small>9B · non-zero-shot · 11-pass consensus<br>+ Qwen3-VL-30B-A3B presence gate</small></td><td><strong><u>47.5</u></strong><small>+ Gemini 3.1 Flash-Lite</small></td><td><span>OWLv2 <b>24.6</b></span><span>DINO-X <b>21.3</b></span></td></tr>
@@ -272,12 +272,12 @@
           <p>Three takeaways from studying target encoding, training data, and model adaptation.</p>
         </div>
         <div class="finding-grid">
-          <article class="finding-card"><span class="finding-index">01</span><div class="finding-copy"><span class="finding-factor">RGB interface</span><h3>How labels map to colors matters.</h3><p>Training with a fixed color legend yields 54.3 mIoU on Cityscapes, but only 7.1 when the colors change. Randomized assignments teach the model to follow the prompt.</p></div></article>
+          <article class="finding-card"><span class="finding-index">01</span><div class="finding-copy"><span class="finding-factor">RGB interface</span><h3>How labels map to colors matters.</h3><p>Training with a fixed color legend yields 53.9 mIoU on Cityscapes, but only 7.1 when the colors change. Randomized assignments teach the model to follow the prompt.</p></div></article>
           <article class="finding-card"><span class="finding-index">02</span><div class="finding-copy"><span class="finding-factor">Multi-task recipe</span><h3>Balance performance across tasks.</h3><p>More data or longer training can help one task while hurting another. The final recipe balances segmentation, geometry, and retained generative abilities.</p></div></article>
           <article class="finding-card"><span class="finding-index">03</span><div class="finding-copy"><span class="finding-factor">Model adaptation</span><h3>Adapt more of the backbone.</h3><p>Tuning only the last few transformer blocks performs poorly. Strong perception requires adapting a substantial fraction of the backbone.</p></div></article>
         </div>
         <figure class="paper-figure">
-          <img src="static/images/ovb-overview.webp?v=20261113" alt="Overview of the Open Vision Banana research questions, data, generator, RGB output and decoder" width="3090" height="1050" loading="lazy">
+          <img src="static/images/ovb-overview.webp?v=20261215" alt="Overview of the Open Vision Banana research questions, data, generator, RGB output and decoder" width="3386" height="743" loading="lazy">
           <figcaption><strong>The complete recipe.</strong> Public data, target encoding, prompts, model adaptation, prediction readout, and test-time scaling.</figcaption>
         </figure>
       </div>
