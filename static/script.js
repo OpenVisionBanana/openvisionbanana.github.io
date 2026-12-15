@@ -344,3 +344,20 @@ if (copyButton) {
     }
   });
 }
+
+// Clips in the uses section play only while they are on screen.
+(() => {
+  const clips = document.querySelectorAll("[data-use-video]");
+  if (!clips.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    clips.forEach((clip) => { clip.controls = true; });
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => { target.controls = true; });
+      else target.pause();
+    });
+  }, { threshold: 0.35 });
+  clips.forEach((clip) => observer.observe(clip));
+})();

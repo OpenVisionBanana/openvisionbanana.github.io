@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/styles.css?v=20261121-1">
+  <link rel="stylesheet" href="static/styles.css?v=20261215-5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +40,7 @@
         <a href="#scaling">Scaling</a>
         <a href="#findings">Findings</a>
         <a href="#release">Release</a>
+        <a href="#uses">Uses</a>
       </nav>
     </div>
   </header>
@@ -258,7 +259,7 @@
           <div class="scaling-stat"><span>COCO-Object · 9B · non-zero-shot</span><strong>44.9 <b>→</b> 59.3</strong><small>mIoU, first pass → 90-pass vote</small></div>
         </div>
         <div class="scaling-explain">
-          <figure><img src="static/images/paper/cityscapes-scaling.webp" alt="Cityscapes mIoU climbs as predictions from more color legends are combined, while individual pass scores stay approximately flat" loading="lazy"><figcaption>Cityscapes repeat sweep · zero-shot models</figcaption></figure>
+          <figure><img src="static/images/paper/cityscapes-scaling.webp" width="591" height="501" alt="Cityscapes mIoU climbs as predictions from more color legends are combined, while individual pass scores stay approximately flat" loading="lazy"><figcaption>Cityscapes repeat sweep · zero-shot models</figcaption></figure>
           <div><h3>The gain comes from correcting color binding.</h3><p>Voting improves label accuracy while region quality stays nearly unchanged. On COCO-Object, wrong-class foreground pixels fall from 19.0% to 10.3% over 90 passes.</p></div>
         </div>
       </div>
@@ -298,6 +299,118 @@
       </div>
     </section>
 
+    <section class="section uses-section" id="uses">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Beyond benchmarks</p>
+          <h2>What the predictions enable.</h2>
+          <p>Depth, normals, and masks are raw OVB outputs. Each effect below is simple image arithmetic applied to them.</p>
+        </div>
+        <div class="use-group">
+          <h3 class="use-group-heading">Mountain <span>two effects from one photo</span></h3>
+          <div class="use-row">
+            <figure class="use-card" style="--ratio: 1.969">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-depth-diorama.jpg" width="1280" height="650" style="aspect-ratio: 1280 / 650" aria-label="A mountain photo turned into a 3D relief that the camera orbits, using predicted depth" data-use-video>
+                <source src="static/videos/use-depth-diorama.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth</span><h4>A 3D diorama</h4><p>Every pixel is pushed back to its predicted depth. Then the camera orbits.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 1.975">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-depth-fog.jpg" width="1280" height="648" style="aspect-ratio: 1280 / 648" aria-label="Fog added to a mountain photo, denser with predicted distance" data-use-video>
+                <source src="static/videos/use-depth-fog.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth</span><h4>Weather</h4><p>Fog that thickens with the predicted distance.</p></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="use-group">
+          <h3 class="use-group-heading">Living room <span>three effects from one photo</span></h3>
+          <div class="use-trio">
+            <figure class="use-card use-card-lead" style="--ratio: 1.882">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-room-lamp.jpg" width="1280" height="680" style="aspect-ratio: 1280 / 680" aria-label="A living room lit by a lamp that moves through it, using predicted depth and normals" data-use-video>
+                <source src="static/videos/use-room-lamp.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth + normals</span><h4>Carry a lamp through the room</h4><p>Depth places the lamp in 3D, the normals shade every surface.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 1.882">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-scanner-pulse.jpg" width="1280" height="680" style="aspect-ratio: 1280 / 680" aria-label="A wave sweeping through a living room and outlining its surfaces, using predicted depth and normals" data-use-video>
+                <source src="static/videos/use-scanner-pulse.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth + normals</span><h4>A scanner pulse</h4><p>A wave travels through the room by distance and outlines what it passes.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 1.975">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-class-restyle.jpg" width="1280" height="648" style="aspect-ratio: 1280 / 648" aria-label="A living room whose sofa and wall change color using predicted class masks" data-use-video>
+                <source src="static/videos/use-class-restyle.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Class masks</span><h4>Restyle one thing at a time</h4><p>New sofa fabric and wall paint, each confined to its predicted class.</p></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="use-group">
+          <h3 class="use-group-heading">Skater <span>four effects from one photo</span></h3>
+          <div class="use-row">
+            <figure class="use-card" style="--ratio: 2.270">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-depth-occlusion.jpg" width="1280" height="564" style="aspect-ratio: 1280 / 564" aria-label="A word placed behind a skateboarder using predicted depth" data-use-video>
+                <source src="static/videos/use-depth-occlusion.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth</span><h4>Put things inside the picture</h4><p>A word placed at one depth. Whatever is nearer covers it.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 2.155">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-comic-ink.jpg" width="1280" height="594" style="aspect-ratio: 1280 / 594" aria-label="A skateboarder photo redrawn as an ink comic panel using predicted depth and normals" data-use-video>
+                <source src="static/videos/use-comic-ink.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth + normals</span><h4>Comic ink</h4><p>Lines where depth or normals jump, flat colour, screen tone from the normals.</p></figcaption>
+            </figure>
+          </div>
+          <div class="use-row">
+            <figure class="use-card" style="--ratio: 3.033">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-class-sky.jpg" width="1280" height="422" style="aspect-ratio: 1280 / 422" aria-label="Three photos whose sky is replaced with dusk and night skies using predicted class masks" data-use-video>
+                <source src="static/videos/use-class-sky.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Class masks</span><h4>Change the sky</h4><p>Everything labelled “sky” is replaced. The rest is graded to match.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 2.977">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-referring-zoom.jpg" width="1280" height="430" style="aspect-ratio: 1280 / 430" aria-label="A virtual camera zooming onto objects described by a sentence" data-use-video>
+                <source src="static/videos/use-referring-zoom.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Referring masks</span><h4>A camera that follows a sentence</h4><p>The mask tells the virtual camera where to push in.</p></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="use-group">
+          <h3 class="use-group-heading">More scenes <span>one effect each</span></h3>
+          <div class="use-row">
+            <figure class="use-card" style="--ratio: 1.975">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-depth-refocus.jpg" width="1280" height="648" style="aspect-ratio: 1280 / 648" aria-label="A street photo refocused from near to far using predicted depth" data-use-video>
+                <source src="static/videos/use-depth-refocus.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Depth</span><h4>Refocus after the shot</h4><p>Blur follows the distance to a focal plane that sweeps through the scene.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 1.928">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-normals-relight.jpg" width="1280" height="664" style="aspect-ratio: 1280 / 664" aria-label="A cafe and a plant lit by a moving light using predicted surface normals" data-use-video>
+                <source src="static/videos/use-normals-relight.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Surface normals</span><h4>Relighting</h4><p>A new light source, shaded with the predicted normals.</p></figcaption>
+            </figure>
+          </div>
+          <div class="use-row">
+            <figure class="use-card" style="--ratio: 1.169">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-instance-layers.jpg" width="982" height="840" style="aspect-ratio: 982 / 840" aria-label="Orange slices lifted off a photo and arranged by size using predicted instance masks" data-use-video>
+                <source src="static/videos/use-instance-layers.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Instance masks</span><h4>Every object becomes its own layer</h4><p>Each mask lifts one object off the photo. Here the layers line up by size.</p></figcaption>
+            </figure>
+            <figure class="use-card" style="--ratio: 1.405">
+              <video class="use-video" muted loop playsinline preload="none" poster="static/videos/use-referring-cutout.jpg" width="1110" height="790" style="aspect-ratio: 1110 / 790" aria-label="A motorcycle and a cocktail glass cut out of photos from text descriptions" data-use-video>
+                <source src="static/videos/use-referring-cutout.mp4" type="video/mp4">
+              </video>
+              <figcaption><span class="use-source">Referring masks</span><h4>Cut-outs from a sentence</h4><p>Describe the object. The mask isolates it and lifts it out.</p></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section citation-section" id="citation">
       <div class="container narrow">
         <div class="section-heading centered">
@@ -332,6 +445,6 @@
     </div>
   </footer>
 
-  <script src="static/script.js?v=20261103-5"></script>
+  <script src="static/script.js?v=20261215-3"></script>
 </body>
 </html>
