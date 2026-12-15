@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/styles.css?v=20261215-5">
+  <link rel="stylesheet" href="static/styles.css?v=20261215-6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -225,7 +225,7 @@
       <div class="container">
         <div class="section-heading">
           <p class="section-kicker">A central finding</p>
-          <h2>Test-Time Scaling for Vision Models</h2>
+          <h2>Test-Time Scaling via Legend Ensembling</h2>
           <p>The model often finds the right regions but assigns the wrong colors. Repeating predictions with different color legends and voting on the decoded labels improves accuracy without additional training.</p>
         </div>
         <ol class="scaling-flow" aria-label="Test-time scaling procedure">
@@ -255,12 +255,40 @@
           </li>
         </ol>
         <div class="scaling-grid">
-          <div class="scaling-stat"><span>Cityscapes · 9B · zero-shot</span><strong>65.4 <b>→</b> 74.06</strong><small>mIoU, first pass → peak vote (27, 28, or 30 passes)</small></div>
-          <div class="scaling-stat"><span>COCO-Object · 9B · non-zero-shot</span><strong>44.9 <b>→</b> 59.3</strong><small>mIoU, first pass → 90-pass vote</small></div>
+          <div class="scaling-stat"><span>Cityscapes · 9B · zero-shot</span><strong>65.4 <b>→</b> 74.1</strong><small>mIoU, first pass → peak vote (27, 28, or 30 passes)</small></div>
+          <div class="scaling-stat"><span>COCO-Object · 9B · zero-shot</span><strong>38.1 <b>→</b> 53.0</strong><small>mIoU, first pass → 90-pass vote</small></div>
         </div>
         <div class="scaling-explain">
           <figure><img src="static/images/paper/cityscapes-scaling.webp" width="591" height="501" alt="Cityscapes mIoU climbs as predictions from more color legends are combined, while individual pass scores stay approximately flat" loading="lazy"><figcaption>Cityscapes repeat sweep · zero-shot models</figcaption></figure>
           <div><h3>The gain comes from correcting color binding.</h3><p>Voting improves label accuracy while region quality stays nearly unchanged. On COCO-Object, wrong-class foreground pixels fall from 19.0% to 10.3% over 90 passes.</p></div>
+        </div>
+        <div class="fast-tts" id="fast-ensembling">
+          <div class="fast-tts-heading">
+            <h3>Fast legend ensembling</h3>
+            <p>Legend ensembling multiplies the inference cost by the number of passes. Four changes at inference time remove most of that cost. On COCO-Object, 20 fast passes cost less than one standard pass and score above the 90-pass ensemble. No retraining and no external model are needed.</p>
+          </div>
+          <div class="result-table-wrap" role="region" aria-label="Accuracy and cost of single pass, legend ensembling, and fast legend ensembling" tabindex="0">
+            <table class="fast-tts-table">
+              <caption>Zero-shot OVB 9B · mIoU and cost per image, where 1× is one standard 28-step pass</caption>
+              <thead><tr><th scope="col">Benchmark</th><th scope="col">Single pass</th><th scope="col">Legend ensembling</th><th scope="col" class="fast-column">Fast legend ensembling</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">COCO-Object <small>80 classes in the prompt</small></th><td><strong>38.1</strong><small>1× · 1 pass</small></td><td><strong>53.0</strong><small>90× · 90 passes</small></td><td class="fast-column"><strong>54.0</strong><small>0.92× · 20 passes</small></td></tr>
+                <tr><th scope="row">Cityscapes <small>19 classes in the prompt</small></th><td><strong>65.4</strong><small>1× · 1 pass</small></td><td><strong>74.1</strong><small>30× · 30 passes</small></td><td class="fast-column"><strong>74.2</strong><small>2.1× · 20 passes</small></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="fast-tts-steps" aria-label="How fast legend ensembling reduces cost">
+            <li><span aria-hidden="true">1</span><h4>Fewer steps</h4><p>4 inference steps per pass instead of 28.</p></li>
+            <li><span aria-hidden="true">2</span><h4>Guidance once</h4><p>Guidance in the first step only, so later steps need one model evaluation.</p></li>
+            <li><span aria-hidden="true">3</span><h4>Cached image tokens</h4><p>Input-image tokens are computed once and reused in later passes.</p></li>
+            <li><span aria-hidden="true">4</span><h4>Class shortlist</h4><p>When the prompt lists many classes, a few quick passes shortlist the ones that are present.</p></li>
+          </ol>
+          <figure class="fast-tts-video">
+            <video controls playsinline preload="none" poster="static/videos/fast-legend-ensembling.jpg" width="1600" height="900" aria-label="Animation comparing a single pass, legend ensembling, and fast legend ensembling on COCO-Object and Cityscapes">
+              <source src="static/videos/fast-legend-ensembling.mp4" type="video/mp4">
+            </video>
+            <figcaption>Single pass, legend ensembling, and fast legend ensembling on one COCO-Object and one Cityscapes image (55 s).</figcaption>
+          </figure>
         </div>
       </div>
     </section>
